@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Tesla OAuth Callback</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; padding: 2rem; background: #0b0f17; color: #edf2f7; }
+  code { background: #1a2335; padding: 4px 8px; border-radius: 6px; word-break: break-all; }
+</style>
+</head>
+<body>
+  <h2>Forwarding authorization to your local setup script...</h2>
+  <p id="status">Redirecting to <code>http://localhost:8485</code>...</p>
+  <script>
+    const qs = window.location.search;
+    if (qs) {
+      window.location.replace("http://localhost:8485/" + qs);
+    } else {
+      document.getElementById("status").textContent = "No OAuth query parameters found.";
+    }
+  </script>
+</body>
+</html>
